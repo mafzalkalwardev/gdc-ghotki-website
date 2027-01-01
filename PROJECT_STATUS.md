@@ -36,3 +36,6 @@ live:
 - Existing Django starter is the source of truth for stack and college rules. Do not invent college facts.
 - Review: tests green, no secrets tracked. College content remains issue #9.
 - Media: ffmpeg missing, so demo.gif and demo.mp4 were skipped. Screenshots, logo, favicon, OG image, and workflow PNG are in `docs/media/`.
+- Graphify skipped: `graphify` is not on PATH, and `gsd-tools.cjs graphify build` failed because the local GSD install is missing `package.json`.
+- Deploy skipped: Vercel token invalid; Django cannot run on GitHub Pages. Next step is in `docs/RUNBOOK.md`.
+- Release: https://github.com/mafzalkalwardev/gdc-ghotki-website/releases/tag/v0.1.0
