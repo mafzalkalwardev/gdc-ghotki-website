@@ -15,3 +15,4 @@
 - Custom `.edu.pk` domain — launch skill forbids buying a domain; DEPLOY.md asks the college to register it.
 - VPS or paid host with PostgreSQL — production notes exist, but this launch uses only a free host already available.
 - Hosted Postgres — local SQLite is enough until the college provides a server.
+- Vercel hobby deploy — `npx vercel whoami` failed with an invalid token, so login is required before a free deploy.

@@ -1,7 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Welcome to Govt Degree College Ghotki</h1>
-<p>Notices, programs, and college information for students and parents.</p>
+<h1>What is Govt Degree College Ghotki?</h1>
+<p>Govt Degree College Ghotki is the public website for the boys degree college in Ghotki, Sindh, Pakistan. Students and parents can read notices, programs, faculty, downloads, and contact details. College staff update that information in the admin, so the published pages stay current without a developer.</p>
+
+<section>
+  <h2>What can you find on this website?</h2>
+  <p>You can read current notices, program information, faculty lists, events, result files, downloadable forms, gallery albums, and a contact form.</p>
+</section>
+
+<section>
+  <h2>Who is this website for?</h2>
+  <p>This website is for students, parents, and visitors who need college information, and for staff who publish that information.</p>
+</section>
 
 <div class="home-board">
   <aside class="ledger" aria-labelledby="notice-board-heading">
@@ -21,7 +31,7 @@
     {% if college.principal_message %}
     <section>
       <h2>Principal's message</h2>
-      {% if college.principal_photo %}<img class="portrait" src="{{ college.principal_photo.url }}" alt="{{ college.principal_name }}">{% endif %}
+      {% if college.principal_photo %}<img class="portrait" src="{{ college.principal_photo.url }}" alt="Principal of Govt Degree College Ghotki">{% endif %}
       {{ college.principal_message|linebreaks }}
       <p><strong>{{ college.principal_name }}</strong></p>
     </section>

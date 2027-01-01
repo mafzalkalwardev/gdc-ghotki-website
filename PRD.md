@@ -59,7 +59,7 @@ Free tools only unless a paid tool is listed under Paid later.
 - [x] Uploads accept only PDF and image types within the size limit.
 - [x] Editors can change college content and cannot manage users.
 - [x] Custom 404 and 500 pages render.
-- [ ] Title, description, canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`, and `llms.txt` are present.
+- [x] Title, description, canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`, and `llms.txt` are present.
 - [x] Layouts hold at 320, 768, 1024, and 1440 with no horizontal scroll.
 - [x] `python manage.py test` passes.
 - [x] No secrets, `.env`, `db.sqlite3`, or `media/` files are committed.

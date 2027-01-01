@@ -11,8 +11,8 @@ live:
 - [x] 4 backend — done
 - [x] 5 frontend — done
 - [x] 6 review — done
-- [ ] 7 media
-- [ ] 8 readme
+- [x] 7 media — done
+- [x] 8 readme — done
 - [ ] 9 ship
 - [ ] 10 closeout
 
@@ -34,3 +34,5 @@ live:
 - Idea: a public Django site so students and parents can read college information, and staff can update it in the admin.
 - Folder kept at `D:\gdc-ghotki-website` because that path was given at intake.
 - Existing Django starter is the source of truth for stack and college rules. Do not invent college facts.
+- Review: tests green, no secrets tracked. College content remains issue #9.
+- Media: ffmpeg missing, so demo.gif and demo.mp4 were skipped. Screenshots, logo, favicon, OG image, and workflow PNG are in `docs/media/`.

@@ -2,7 +2,9 @@ from django.contrib import messages
 from django.core.cache import cache
 from django.core.paginator import Paginator
 from django.db.models import Prefetch
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 
 from .forms import EnquiryForm
 from .models import Album, Department, Download, Event, Faculty, Notice, Program
@@ -86,6 +88,50 @@ def gallery(request):
 def album(request, pk):
     item = get_object_or_404(Album, pk=pk)
     return render(request, "college/album.html", {"album": item})
+
+
+PUBLIC_PATHS = [
+    "home", "about", "academics", "faculty", "notices",
+    "events", "results", "downloads", "gallery", "contact",
+]
+
+
+def sitemap(request):
+    urls = [request.build_absolute_uri(reverse(name)) for name in PUBLIC_PATHS]
+    body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url in urls:
+        body.append(f"  <url><loc>{url}</loc></url>")
+    body.append("</urlset>")
+    return HttpResponse("\n".join(body), content_type="application/xml")
+
+
+def robots(request):
+    sitemap_url = request.build_absolute_uri(reverse("sitemap"))
+    body = "\n".join([
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /admin/",
+        f"Sitemap: {sitemap_url}",
+        "",
+    ])
+    return HttpResponse(body, content_type="text/plain")
+
+
+def llms(request):
+    home = request.build_absolute_uri(reverse("home"))
+    body = "\n".join([
+        "# Govt Degree College Ghotki",
+        "",
+        "Govt Degree College Ghotki is the public website for the boys degree college in Ghotki, Sindh, Pakistan. Students and parents can read notices, programs, faculty, downloads, and contact details. College staff update that information in the admin.",
+        "",
+        f"Home: {home}",
+        f"Notices: {request.build_absolute_uri(reverse('notices'))}",
+        f"Academics: {request.build_absolute_uri(reverse('academics'))}",
+        f"Faculty: {request.build_absolute_uri(reverse('faculty'))}",
+        f"Contact: {request.build_absolute_uri(reverse('contact'))}",
+        "",
+    ])
+    return HttpResponse(body, content_type="text/plain")
 
 
 def page_not_found(request, exception):

@@ -123,6 +123,20 @@ class SiteTests(TestCase):
         self.assertEqual(self.client.get("/admin/college/notice/").status_code, 200)
         self.assertEqual(self.client.get("/admin/auth/user/").status_code, 403)
 
+    def test_discovery_files_and_home_metadata(self):
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, "What is Govt Degree College Ghotki?")
+        self.assertContains(home, 'rel="canonical"')
+        self.assertContains(home, "application/ld+json")
+        self.assertContains(home, "og:image")
+        sitemap = self.client.get(reverse("sitemap"))
+        self.assertEqual(sitemap.status_code, 200)
+        self.assertContains(sitemap, "<urlset")
+        robots = self.client.get(reverse("robots"))
+        self.assertContains(robots, "Sitemap:")
+        llms = self.client.get(reverse("llms"))
+        self.assertContains(llms, "Govt Degree College Ghotki")
+
     def test_missing_page_uses_custom_404(self):
         response = self.client.get("/this-page-is-missing/")
         self.assertEqual(response.status_code, 404)

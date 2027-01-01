@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Home{% endblock %} | Govt Degree College Ghotki</title>
   <meta name="description" content="{% block description %}Official website of Govt Degree College Ghotki: notices, programs, faculty and downloads.{% endblock %}">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+  <meta property="og:title" content="{% block og_title %}Govt Degree College Ghotki{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Official website of Govt Degree College Ghotki: notices, programs, faculty and downloads.{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'og.png' %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Govt Degree College Ghotki">
+  <meta name="twitter:description" content="Official website of Govt Degree College Ghotki: notices, programs, faculty and downloads.">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'og.png' %}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Govt Degree College Ghotki",
+    "description": "Official website of Govt Degree College Ghotki: notices, programs, faculty and downloads.",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
