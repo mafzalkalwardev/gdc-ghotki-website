@@ -5,6 +5,8 @@
 - 2027-01-01 — Keep Django and the existing starter — PLAN.md and AGENTS.md already name this stack, staff need `/admin/`, and pages must work without JavaScript. The Next.js default cannot meet those written requirements.
 - 2027-01-01 — Leave unknown college facts empty — RESEARCH.md found no reliable principal, fees, phone, or history to publish.
 - 2027-01-01 — Working colors stay deep green and gold until the college confirms its own — PLAN.md already uses those tokens and asks for confirmation.
+- 2027-01-01 — Skip live deploy until Vercel login works — Django needs a server host, and `npx vercel whoami` failed.
+- 2027-01-01 — Skip graphify snapshot — `graphify` is not on PATH and the GSD binary failed to start.
 
 ## Stack
 - Django 6, server-rendered templates, SQLite locally — matches the starter, the admin workflow, and no-JS reading.

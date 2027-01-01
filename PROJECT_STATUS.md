@@ -13,8 +13,8 @@ live:
 - [x] 6 review — done
 - [x] 7 media — done
 - [x] 8 readme — done
-- [ ] 9 ship
-- [ ] 10 closeout
+- [x] 9 ship — done
+- [x] 10 closeout — done
 
 ## Issues
 
