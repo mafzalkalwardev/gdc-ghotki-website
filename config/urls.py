@@ -14,3 +14,6 @@ urlpatterns = [
 
 # Only active when DEBUG is true. In production Nginx serves /media/.
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+handler404 = "college.views.page_not_found"
+handler500 = "college.views.server_error"

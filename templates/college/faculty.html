@@ -2,6 +2,24 @@
 {% block title %}Faculty{% endblock %}
 {% block content %}
 <h1>Faculty</h1>
+<div class="faculty-tools">
+  <form method="get" action="{% url 'faculty' %}">
+    <p>
+      <label for="q">Search by name</label>
+      <input id="q" type="search" name="q" value="{{ query }}">
+    </p>
+    <p>
+      <label for="department">Department</label>
+      <select id="department" name="department">
+        <option value="">All departments</option>
+        {% for d in all_departments %}
+          <option value="{{ d.pk }}" {% if department_id == d.pk|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+        {% endfor %}
+      </select>
+    </p>
+    <p><button type="submit">Show faculty</button></p>
+  </form>
+</div>
 {% for d in departments %}
   <section>
     <h2>{{ d.name }}</h2>

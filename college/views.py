@@ -38,6 +38,8 @@ def faculty(request):
     departments = Department.objects.prefetch_related(Prefetch("members", queryset=members))
     if department_id.isdigit():
         departments = departments.filter(pk=int(department_id))
+    if query:
+        departments = departments.filter(members__name__icontains=query).distinct()
     return render(request, "college/faculty.html", {
         "departments": departments,
         "all_departments": Department.objects.all(),
@@ -84,6 +86,14 @@ def gallery(request):
 def album(request, pk):
     item = get_object_or_404(Album, pk=pk)
     return render(request, "college/album.html", {"album": item})
+
+
+def page_not_found(request, exception):
+    return render(request, "college/404.html", status=404)
+
+
+def server_error(request):
+    return render(request, "college/500.html", status=500)
 
 
 def contact(request):

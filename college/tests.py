@@ -123,6 +123,11 @@ class SiteTests(TestCase):
         self.assertEqual(self.client.get("/admin/college/notice/").status_code, 200)
         self.assertEqual(self.client.get("/admin/auth/user/").status_code, 403)
 
+    def test_missing_page_uses_custom_404(self):
+        response = self.client.get("/this-page-is-missing/")
+        self.assertEqual(response.status_code, 404)
+        self.assertContains(response, "Page not found", status_code=404)
+
     def test_gallery_album_page_loads(self):
         album = Album.objects.create(title="Campus", date=timezone.now().date())
         Photo.objects.create(album=album, image=tiny_jpeg(), caption="Gate")

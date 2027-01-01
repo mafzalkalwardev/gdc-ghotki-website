@@ -4,14 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Home{% endblock %} | Govt Degree College Ghotki</title>
-  <meta name="description" content="Official website of Govt Degree College Ghotki: notices, programs, faculty and downloads.">
+  <meta name="description" content="{% block description %}Official website of Govt Degree College Ghotki: notices, programs, faculty and downloads.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% block extra_head %}{% endblock %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap">
-      <a class="brand" href="{% url 'home' %}">Govt Degree College Ghotki</a>
+      <a class="brand" href="{% url 'home' %}">
+        <span class="mark" aria-hidden="true">GDC</span>
+        Govt Degree College Ghotki
+      </a>
       {% if college.motto %}<p class="motto">{{ college.motto }}</p>{% endif %}
     </div>
     <nav aria-label="Main">
@@ -41,5 +48,8 @@
       {% if college.timings %}<p>Timings: {{ college.timings }}</p>{% endif %}
     </div>
   </footer>
+  <script src="{% static 'js/gsap.min.js' %}" defer></script>
+  <script src="{% static 'js/ScrollTrigger.min.js' %}" defer></script>
+  <script src="{% static 'js/site.js' %}" defer></script>
 </body>
 </html>

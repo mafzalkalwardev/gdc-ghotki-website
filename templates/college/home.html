@@ -1,35 +1,47 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Welcome to Govt Degree College Ghotki</h1>
+<p>Notices, programs, and college information for students and parents.</p>
 
-<section>
-  <h2>Latest notices</h2>
-  {% include "college/_notice_list.html" with items=notices %}
-  <p><a href="{% url 'notices' %}">All notices</a></p>
-</section>
+<div class="home-board">
+  <aside class="ledger" aria-labelledby="notice-board-heading">
+    <h2 id="notice-board-heading">Notice board</h2>
+    {% for n in notices %}
+      <article class="notice-slip">
+        <a href="{% url 'notice_detail' n.pk %}">{{ n.title }}</a>
+        <span class="meta">{{ n.get_category_display }} · {{ n.publish_at|date:"j M Y" }}</span>
+      </article>
+    {% empty %}
+      <p>No notices yet.</p>
+    {% endfor %}
+    <p><a href="{% url 'notices' %}">All notices</a></p>
+  </aside>
 
-{% if college.principal_message %}
-<section>
-  <h2>Principal's message</h2>
-  {% if college.principal_photo %}<img class="portrait" src="{{ college.principal_photo.url }}" alt="{{ college.principal_name }}">{% endif %}
-  {{ college.principal_message|linebreaks }}
-  <p><strong>{{ college.principal_name }}</strong></p>
-</section>
-{% endif %}
+  <div class="reading">
+    {% if college.principal_message %}
+    <section>
+      <h2>Principal's message</h2>
+      {% if college.principal_photo %}<img class="portrait" src="{{ college.principal_photo.url }}" alt="{{ college.principal_name }}">{% endif %}
+      {{ college.principal_message|linebreaks }}
+      <p><strong>{{ college.principal_name }}</strong></p>
+    </section>
+    {% endif %}
 
-{% if programs %}
-<section>
-  <h2>Programs</h2>
-  <ul class="cards">
-    {% for p in programs %}<li><h3>{{ p.name }}</h3><p>{{ p.get_level_display }}</p></li>{% endfor %}
-  </ul>
-</section>
-{% endif %}
+    {% if programs %}
+    <section>
+      <h2>Programs</h2>
+      <ul class="cards">
+        {% for p in programs %}<li><h3>{{ p.name }}</h3><p>{{ p.get_level_display }}</p></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
 
-{% if albums %}
-<section>
-  <h2>Gallery</h2>
-  {% include "college/_album_list.html" %}
-</section>
-{% endif %}
+    {% if albums %}
+    <section>
+      <h2>Gallery</h2>
+      {% include "college/_album_list.html" %}
+    </section>
+    {% endif %}
+  </div>
+</div>
 {% endblock %}
