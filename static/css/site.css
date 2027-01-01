@@ -1,0 +1,46 @@
+:root {
+  --green: #0f4d36;
+  --green-dark: #0a3525;
+  --gold: #d9a62e;
+  --ink: #1c2421;
+  --muted: #5b6b64;
+  --line: #dde5e1;
+  --tint: #f3f7f5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+a { color: var(--green); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px; }
+header { background: var(--green); color: #fff; }
+header > .wrap { padding-top: 18px; padding-bottom: 14px; }
+.brand { color: #fff; font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+.motto { margin: 0; color: var(--gold); }
+nav { background: var(--green-dark); }
+nav .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 10px; padding-bottom: 10px; }
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { color: var(--gold); }
+.banner { margin: 0; padding: 10px 16px; background: var(--gold); color: #1c1400; text-align: center; font-weight: 600; }
+main { padding-top: 24px; padding-bottom: 48px; min-height: 55vh; }
+h1, h2, h3 { line-height: 1.25; }
+h2 { border-bottom: 3px solid var(--gold); padding-bottom: 4px; margin-top: 2rem; }
+.list, .cards { list-style: none; padding: 0; }
+.list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.meta { display: block; color: var(--muted); font-size: .9rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.cards li { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--tint); }
+.cards h3 { margin: 6px 0; font-size: 1.05rem; }
+.portrait { float: right; width: 160px; margin: 0 0 12px 16px; border-radius: 10px; }
+.filters { display: flex; flex-wrap: wrap; gap: 14px; }
+.filters a[aria-current] { font-weight: 700; }
+form label { display: block; font-weight: 600; }
+input, textarea { width: 100%; max-width: 480px; padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 8px; }
+button { background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 10px 24px; font: inherit; cursor: pointer; }
+.message { background: var(--tint); border-left: 4px solid var(--gold); padding: 10px 14px; }
+.errorlist { color: #a11212; }
+.trap { position: absolute; left: -9999px; }
+footer { background: var(--green-dark); color: #fff; padding: 20px 0; }
+footer p { margin: 4px 0; }

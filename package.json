@@ -1,0 +1,10 @@
+{
+  "name": "gdc-ghotki-website",
+  "private": true,
+  "scripts": {
+    "dev": "python manage.py runserver",
+    "test": "python manage.py test",
+    "lint": "python manage.py check",
+    "build": "python manage.py collectstatic --noinput"
+  }
+}

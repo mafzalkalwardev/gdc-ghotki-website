@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<h1>Contact us</h1>
+{% if college.address %}<p>{{ college.address }}</p>{% endif %}
+{% if college.phone %}<p>Phone: {{ college.phone }}</p>{% endif %}
+{% if college.email %}<p>Email: <a href="mailto:{{ college.email }}">{{ college.email }}</a></p>{% endif %}
+{% if college.map_url %}<p><a href="{{ college.map_url }}">Open map</a></p>{% endif %}
+<h2>Send an enquiry</h2>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <p>{{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}</p>
+  <p>{{ form.contact.label_tag }} {{ form.contact }} {{ form.contact.errors }}</p>
+  <p>{{ form.message.label_tag }} {{ form.message }} {{ form.message.errors }}</p>
+  <p class="trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></p>
+  <button type="submit">Send</button>
+</form>
+{% endblock %}

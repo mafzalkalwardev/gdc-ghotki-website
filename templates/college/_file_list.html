@@ -1,0 +1,10 @@
+<ul class="list">
+  {% for f in files %}
+    <li>
+      <a href="{{ f.file.url }}">{{ f.title }}</a>
+      <span class="meta">{{ f.get_kind_display }} · {{ f.year }}</span>
+    </li>
+  {% empty %}
+    <li>No files yet.</li>
+  {% endfor %}
+</ul>

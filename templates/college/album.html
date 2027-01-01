@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ album.title }}{% endblock %}
+{% block content %}
+<h1>{{ album.title }}</h1>
+<ul class="cards">
+  {% for p in album.photos.all %}
+    <li><img src="{{ p.image.url }}" alt="{{ p.caption }}" loading="lazy"><p>{{ p.caption }}</p></li>
+  {% empty %}
+    <li>No photos yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

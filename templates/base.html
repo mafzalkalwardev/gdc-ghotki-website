@@ -1,0 +1,45 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | Govt Degree College Ghotki</title>
+  <meta name="description" content="Official website of Govt Degree College Ghotki: notices, programs, faculty and downloads.">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="{% url 'home' %}">Govt Degree College Ghotki</a>
+      {% if college.motto %}<p class="motto">{{ college.motto }}</p>{% endif %}
+    </div>
+    <nav aria-label="Main">
+      <div class="wrap">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'academics' %}">Academics</a>
+        <a href="{% url 'faculty' %}">Faculty</a>
+        <a href="{% url 'notices' %}">Notices</a>
+        <a href="{% url 'events' %}">Events</a>
+        <a href="{% url 'results' %}">Results</a>
+        <a href="{% url 'downloads' %}">Downloads</a>
+        <a href="{% url 'gallery' %}">Gallery</a>
+        <a href="{% url 'contact' %}">Contact</a>
+      </div>
+    </nav>
+  </header>
+  {% if college.admission_banner %}<p class="banner">{{ college.admission_banner }}</p>{% endif %}
+  <main id="main" class="wrap">
+    {% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><strong>Govt Degree College Ghotki</strong></p>
+      {% if college.address %}<p>{{ college.address }}</p>{% endif %}
+      {% if college.phone %}<p>Phone: {{ college.phone }}</p>{% endif %}
+      {% if college.timings %}<p>Timings: {{ college.timings }}</p>{% endif %}
+    </div>
+  </footer>
+</body>
+</html>

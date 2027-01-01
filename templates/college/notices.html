@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Notices{% endblock %}
+{% block content %}
+<h1>Notices and news</h1>
+<p class="filters">
+  <a href="{% url 'notices' %}">All</a>
+  {% for value, label in categories %}
+    <a href="?category={{ value }}" {% if value == category %}aria-current="true"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</p>
+{% include "college/_notice_list.html" with items=page %}
+<p>
+  {% if page.has_previous %}<a href="?category={{ category }}&page={{ page.previous_page_number }}">Newer</a>{% endif %}
+  {% if page.has_next %}<a href="?category={{ category }}&page={{ page.next_page_number }}">Older</a>{% endif %}
+</p>
+{% endblock %}

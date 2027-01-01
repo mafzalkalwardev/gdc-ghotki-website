@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>About the college</h1>
+{% if college.history %}<h2>History</h2>{{ college.history|linebreaks }}{% endif %}
+{% if college.vision %}<h2>Vision</h2>{{ college.vision|linebreaks }}{% endif %}
+{% if college.mission %}<h2>Mission</h2>{{ college.mission|linebreaks }}{% endif %}
+{% if college.affiliation %}<h2>Affiliation</h2>{{ college.affiliation|linebreaks }}{% endif %}
+{% if not college.history and not college.vision %}<p>Details will be added soon.</p>{% endif %}
+{% endblock %}

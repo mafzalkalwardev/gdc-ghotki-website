@@ -37,3 +37,17 @@ SQLite locally, PostgreSQL in production. One app: `college`. GSAP is optional e
   unless the owner asks.
 - Add or update tests with each behavior change and run them before finishing.
 - Never commit `.env`, `db.sqlite3` or `media/`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for this repository. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Canonical labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context. See `docs/agents/domain.md`.

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ notice.title }}{% endblock %}
+{% block content %}
+<h1>{{ notice.title }}</h1>
+<p class="meta">{{ notice.get_category_display }} · {{ notice.publish_at|date:"j M Y" }}</p>
+{{ notice.body|linebreaks }}
+{% if notice.attachment %}<p><a href="{{ notice.attachment.url }}">Download attachment</a></p>{% endif %}
+{% endblock %}

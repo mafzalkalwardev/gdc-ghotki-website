@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Academics{% endblock %}
+{% block content %}
+<h1>Academics</h1>
+{% for p in programs %}
+  <section>
+    <h2>{{ p.name }}</h2>
+    <p class="meta">{{ p.get_level_display }}{% if p.duration %} · {{ p.duration }}{% endif %}</p>
+    {% if p.subjects %}<h3>Subjects</h3>{{ p.subjects|linebreaks }}{% endif %}
+    {% if p.eligibility %}<h3>Eligibility</h3>{{ p.eligibility|linebreaks }}{% endif %}
+    {% if p.fee %}<p><strong>Fee:</strong> {{ p.fee }}</p>{% endif %}
+  </section>
+{% empty %}
+  <p>Programs will be listed soon.</p>
+{% endfor %}
+<p>First-year admission to Sindh government colleges goes through
+  <a href="https://seccap.dgcs.gos.pk/">SECCAP</a>.</p>
+<h2>Timetables</h2>
+{% include "college/_file_list.html" with files=timetables %}
+{% endblock %}

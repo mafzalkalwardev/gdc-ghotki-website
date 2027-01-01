@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Faculty{% endblock %}
+{% block content %}
+<h1>Faculty</h1>
+{% for d in departments %}
+  <section>
+    <h2>{{ d.name }}</h2>
+    {{ d.description|linebreaks }}
+    <ul class="cards">
+      {% for m in d.members.all %}
+        <li>
+          {% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ m.name }}" loading="lazy">{% endif %}
+          <h3>{{ m.name }}</h3>
+          <p>{{ m.designation }}</p>
+          <p class="meta">{{ m.qualification }}</p>
+        </li>
+      {% empty %}
+        <li>No members listed yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% empty %}
+  <p>Faculty will be listed soon.</p>
+{% endfor %}
+{% endblock %}

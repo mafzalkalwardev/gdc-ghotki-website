@@ -1,20 +1,32 @@
 # Project status
 
 type: web
-repo:
+repo: https://github.com/mafzalkalwardev/gdc-ghotki-website
 live:
 
 - [x] 0 intake — done
 - [x] 1 docs — done
-- [ ] 2 github
-- [ ] 3 issues
-- [ ] 4 backend
+- [x] 2 github — done
+- [x] 3 issues — done
+- [x] 4 backend — done
 - [ ] 5 frontend
 - [ ] 6 review
 - [ ] 7 media
 - [ ] 8 readme
 - [ ] 9 ship
 - [ ] 10 closeout
+
+## Issues
+
+- #1 public pages when empty
+- #2 live notices
+- #3 programs, events, downloads, results
+- #4 faculty search and filter
+- #5 enquiry form
+- #6 editor role
+- #7 notice-board design
+- #8 discovery and error pages
+- #9 college-supplied content
 
 ## Notes
 

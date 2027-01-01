@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<h1>Events</h1>
+<ul class="list">
+  {% for e in events %}
+    <li>
+      <strong>{{ e.title }}</strong>
+      <span class="meta">{{ e.date|date:"j M Y" }}{% if e.place %} · {{ e.place }}{% endif %}</span>
+      {{ e.details|linebreaks }}
+    </li>
+  {% empty %}
+    <li>No events yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

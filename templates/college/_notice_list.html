@@ -1,0 +1,10 @@
+<ul class="list">
+  {% for n in items %}
+    <li>
+      <a href="{% url 'notice_detail' n.pk %}">{{ n.title }}</a>
+      <span class="meta">{{ n.get_category_display }} · {{ n.publish_at|date:"j M Y" }}</span>
+    </li>
+  {% empty %}
+    <li>No notices yet.</li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,10 @@
+<ul class="cards">
+  {% for a in albums %}
+    <li>
+      {% with cover=a.photos.all|first %}{% if cover %}<img src="{{ cover.image.url }}" alt="" loading="lazy">{% endif %}{% endwith %}
+      <h3><a href="{% url 'album' a.pk %}">{{ a.title }}</a></h3>
+    </li>
+  {% empty %}
+    <li>No photos yet.</li>
+  {% endfor %}
+</ul>
