@@ -9,8 +9,8 @@ live:
 - [x] 2 github — done
 - [x] 3 issues — done
 - [x] 4 backend — done
-- [ ] 5 frontend
-- [ ] 6 review
+- [x] 5 frontend — done
+- [x] 6 review — done
 - [ ] 7 media
 - [ ] 8 readme
 - [ ] 9 ship

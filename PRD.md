@@ -52,14 +52,14 @@ Free tools only unless a paid tool is listed under Paid later.
 
 ## Acceptance criteria
 
-- [ ] Home, About, Academics, Faculty, Notices, Events, Results, Downloads, Gallery, and Contact return 200 when the database is empty.
-- [ ] Live notices appear; future and expired notices do not; a hidden notice detail returns 404.
-- [ ] Faculty can be filtered by department and searched by name without JavaScript.
-- [ ] Enquiry POST saves one row, rejects the honeypot, and stops after the hourly limit.
-- [ ] Uploads accept only PDF and image types within the size limit.
-- [ ] Editors can change college content and cannot manage users.
-- [ ] Custom 404 and 500 pages render.
+- [x] Home, About, Academics, Faculty, Notices, Events, Results, Downloads, Gallery, and Contact return 200 when the database is empty.
+- [x] Live notices appear; future and expired notices do not; a hidden notice detail returns 404.
+- [x] Faculty can be filtered by department and searched by name without JavaScript.
+- [x] Enquiry POST saves one row, rejects the honeypot, and stops after the hourly limit.
+- [x] Uploads accept only PDF and image types within the size limit.
+- [x] Editors can change college content and cannot manage users.
+- [x] Custom 404 and 500 pages render.
 - [ ] Title, description, canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`, and `llms.txt` are present.
-- [ ] Layouts hold at 320, 768, 1024, and 1440 with no horizontal scroll.
-- [ ] `python manage.py test` passes.
-- [ ] No secrets, `.env`, `db.sqlite3`, or `media/` files are committed.
+- [x] Layouts hold at 320, 768, 1024, and 1440 with no horizontal scroll.
+- [x] `python manage.py test` passes.
+- [x] No secrets, `.env`, `db.sqlite3`, or `media/` files are committed.
