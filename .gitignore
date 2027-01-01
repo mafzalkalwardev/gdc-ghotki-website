@@ -5,7 +5,7 @@ __pycache__/
 .env.*
 !.env.example
 db.sqlite3
-media/
+/media/
 staticfiles/
 graphify-out/
 docs/media/demo.mp4
